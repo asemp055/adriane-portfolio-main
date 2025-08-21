@@ -1,0 +1,658 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Violet/Pink Portfolio Color Palette - HSL Format */
+    --background: 287 69% 12%; /* Dark violet gradient background */
+    --foreground: 277 100% 93%; /* Light text */
+
+    --card: 287 68% 14%; /* Dark violet */
+    --card-foreground: 277 100% 93%;
+
+    --popover: 287 68% 14%;
+    --popover-foreground: 277 100% 93%;
+
+    /* Primary: Medium Violet */
+    --primary: 284 51% 34%; /* Medium violet */
+    --primary-foreground: 277 100% 93%;
+
+    /* Secondary: Light Violet */
+    --secondary: 283 39% 47%; /* Light violet */
+    --secondary-foreground: 277 100% 93%;
+
+    --muted: 287 68% 14%;
+    --muted-foreground: 264 27% 73%; /* Text muted */
+
+    /* Accent: Pink */
+    --accent: 346 100% 69%; /* Accent pink */
+    --accent-foreground: 277 100% 93%;
+
+    /* Paragraph text */
+    --paragraph: 264 27% 73%; /* Text muted */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 277 100% 93%;
+
+    --border: 284 51% 34%;
+    --input: 287 68% 14%;
+    --ring: 346 100% 69%;
+
+    --radius: 1rem;
+
+    /* Portfolio specific colors */
+    --gradient-start: 287 68% 14%; /* Dark violet */
+    --gradient-middle: 284 51% 34%; /* Medium violet */
+    --gradient-end: 346 100% 69%; /* Accent pink */
+    
+    /* Glass morphism */
+    --glass-bg: 287 68% 14% / 0.1;
+    --glass-border: 277 100% 93% / 0.2;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 250 84% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 240 15% 9%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-ring: 250 84% 54%;
+  }
+
+  .dark {
+    /* Dark mode for modern portfolio */
+    --background: 240 10% 4%; /* Rich dark */
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 250 84% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 4% 84%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --paragraph: 240 5% 84%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 250 84% 54%;
+
+    --glass-bg: 0 0% 0% / 0.1;
+    --glass-border: 255 255 255 / 0.1;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 250 84% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 250 84% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html { 
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(287 69% 12%));
+    min-height: 100vh;
+    @apply text-foreground font-body;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .story-link {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-500 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+  
+  .hover-scale {
+    @apply transition-all duration-300 hover:scale-105 hover:-translate-y-1;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--accent) / 0.5);
+  }
+  
+  .bg-hero {
+    background: 
+      radial-gradient(circle at 20% 80%, hsl(var(--secondary) / 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.5) 100%);
+    position: relative;
+  }
+  
+  .bg-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), hsl(var(--accent) / 0.06), transparent 40%);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  
+  .glass-morphism {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 
+      0 8px 32px 0 hsl(var(--primary) / 0.37),
+      inset 0 1px 0 0 hsl(var(--foreground) / 0.1);
+  }
+  
+  .magnetic-hover {
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  
+  .magnetic-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .animated-border {
+    position: relative;
+    background: linear-gradient(90deg, hsl(var(--background)) 50%, hsl(var(--background)) 50%);
+    background-size: 200% 100%;
+  }
+  
+  .animated-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(45deg, 
+      hsl(var(--accent)) 0%, 
+      hsl(var(--secondary)) 25%, 
+      hsl(var(--primary)) 50%, 
+      hsl(var(--accent)) 75%, 
+      hsl(var(--secondary)) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 3s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  
+  .parallax-slow {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  
+  .typewriter::after {
+    content: '|';
+    animation: cursor-blink 1s infinite;
+  }
+  
+  @keyframes cursor-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  .particle-field {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: hsl(var(--accent) / 0.6);
+    border-radius: 50%;
+    animation: float-particles 20s linear infinite;
+  }
+  
+  @keyframes float-particles {
+    0% {
+      transform: translateY(100vh) scale(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) scale(1);
+      opacity: 0;
+    }
+  }
+  
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .reveal-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: stagger-in 0.6s ease-out forwards;
+  }
+  
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  
+  @keyframes stagger-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes pulse-glow {
+    from {
+      box-shadow: 0 0 20px hsl(var(--accent) / 0.3);
+    }
+    to {
+      box-shadow: 0 0 40px hsl(var(--accent) / 0.6);
+    }
+  }
+  
+  /* Education Section Animations */
+  .education-card {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .education-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.1), transparent);
+    transition: left 0.8s ease;
+  }
+  
+  .education-card:hover::before {
+    left: 100%;
+  }
+  
+  .course-tag {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .course-tag::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: hsl(var(--accent) / 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+  }
+  
+  .course-tag:hover::after {
+    width: 200%;
+    height: 200%;
+  }
+  
+  @keyframes float-up {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.3) rotate(-10deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05) rotate(5deg);
+    }
+    70% {
+      transform: scale(0.9) rotate(-2deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%) skewX(-15deg);
+    }
+    100% {
+      transform: translateX(200%) skewX(-15deg);
+    }
+  }
+  
+  .education-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--secondary)));
+    animation: expand-underline 0.8s ease-out 0.5s forwards;
+  }
+  
+  @keyframes expand-underline {
+    to {
+      width: 100px;
+    }
+  }
+  
+  .course-item {
+    animation: float-up 0.6s ease-out forwards;
+    opacity: 0;
+  }
+  
+  .course-item:nth-child(1) { animation-delay: 0.1s; }
+  .course-item:nth-child(2) { animation-delay: 0.2s; }
+  .course-item:nth-child(3) { animation-delay: 0.3s; }
+  .course-item:nth-child(4) { animation-delay: 0.4s; }
+  .course-item:nth-child(5) { animation-delay: 0.5s; }
+  
+  .graduation-icon {
+    animation: bounce-in 0.8s ease-out 0.3s both;
+  }
+  
+  /* Experience Section Animations */
+  .experience-card {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .experience-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.08), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  .experience-card:hover::before {
+    left: 100%;
+  }
+  
+  .experience-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--secondary)));
+    animation: expand-underline-experience 0.8s ease-out 0.6s forwards;
+  }
+  
+  @keyframes expand-underline-experience {
+    to {
+      width: 120px;
+    }
+  }
+  
+  .skill-tag {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .skill-tag::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, hsl(var(--accent) / 0.1), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    z-index: -1;
+  }
+  
+  .skill-tag:hover::after {
+    width: 300%;
+    height: 300%;
+  }
+  
+  @keyframes slide-in-experience {
+    0% {
+      transform: translateX(-50px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes pulse-icon {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+  
+  .experience-card .group:hover .relative > div:first-child {
+    animation: pulse-icon 1s ease-in-out infinite;
+  }
+  
+  /* Services Section Animations */
+  .services-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--secondary)));
+    animation: expand-underline-services 0.8s ease-out 0.7s forwards;
+  }
+  
+  @keyframes expand-underline-services {
+    to {
+      width: 130px;
+    }
+  }
+  
+  .service-card {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.1), transparent);
+    transition: left 0.7s ease;
+  }
+  
+  .service-card:hover::before {
+    left: 100%;
+  }
+  
+  .service-offering {
+    opacity: 0;
+    transform: translateX(-10px);
+    animation: slide-in-offering 0.5s ease-out forwards;
+  }
+  
+  @keyframes slide-in-offering {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .book-now-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ideas Section Styles */
+.ideas-title {
+  position: relative;
+}
+
+.ideas-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--secondary)));
+  border-radius: 2px;
+  animation: expand-underline 0.6s ease-out forwards;
+}
+
+@keyframes expand-underline {
+  from {
+    width: 0;
+  }
+  to {
+    width: 80px;
+  }
+}
+
+.article-card:hover .glass-morphism {
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 31, 84, 0.15),
+    0 0 40px rgba(155, 17, 30, 0.1);
+}
+
+.article-card .quote-mark {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+.article-card:hover .quote-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Line clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+  
+  .book-now-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, hsl(var(--secondary) / 0.3), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+    z-index: -1;
+  }
+  
+  .book-now-btn:hover::before {
+    width: 300%;
+    height: 300%;
+  }
+  
+  @keyframes pulse-service {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--accent) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 20px hsl(var(--accent) / 0);
+    }
+  }
+  
+  .service-card:hover .book-now-btn {
+    animation: pulse-service 2s infinite;
+  }
+}
